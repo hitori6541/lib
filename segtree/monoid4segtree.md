@@ -5,9 +5,12 @@
 
 ## 目次
 
-- [Sum and prefix minimum](#sum-and-prefix-minimum)
-- [Tropical min-plus](#tropical-min-plus)
-- [Bitwise matrix](#bitwise-matrix)
+- [Segtree モノイド集](#segtree-モノイド集)
+  - [目次](#目次)
+  - [Sum and prefix minimum](#sum-and-prefix-minimum)
+  - [Tropical min-plus](#tropical-min-plus)
+  - [Bitwise matrix](#bitwise-matrix)
+  - [TOP2 count](#top2-count)
 
 ## Sum and prefix minimum
 
@@ -89,4 +92,29 @@ def op(x,y):
 
 def mul(m,x):
     return (m[2]&(inv0^x))|(m[3]&x)
+```
+
+## TOP2 count
+https://atcoder.jp/contests/adt_all_20261127_1/submissions/81193181
+```python
+
+# (v0,cnt0,v1,cnt1)
+def op(x, y):
+    if x[0] < y[0]:
+        x,y = y,x
+    a, ac, b, bc = x
+    c, cc, d, dc = y
+
+    if c == a:
+        ac += cc
+        c, cc = d, dc
+
+    if c > b:
+        return (a, ac, c, cc)
+    elif c == b:
+        return (a, ac, b, bc+cc)
+    else:
+        return (a, ac, b, bc)
+
+e = (0,0,-1,0)
 ```

@@ -5,9 +5,9 @@ class Zaatu:
     def __init__(self, REV = False, OFFSET = 0):
         self.rev = REV
         self.offset = OFFSET
-        self.vals = set()
-        self.v = [] # i2val
-        self.r = {} # val2i
+        self.vals: set[int] = set()
+        self.v: list[int] = [] # i2val
+        self.r: dict[int, int] = {} # val2i
         self.size = 0
         self.built = False
     def add(self, VALUES):

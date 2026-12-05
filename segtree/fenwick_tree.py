@@ -11,18 +11,20 @@ class FenwickTree:
         assert N >= 0
         self.n = N; self.data = [0 for _ in range(N)]
     def add(self, p, x):
-        assert 0 <= p < self.n, "0 <= p < n, p={0}, n={1}".format(p, self.n)
+        assert 0 <= p < self.n, f"0 <= p < n, p={p}, n={self.n}"
         p += 1
         while p <= self.n:
-            self.data[p - 1] += x; p += p & -p
+            self.data[p - 1] += x
+            p += p & -p
     def sum0(self, r):
-        assert 0 <= r <= self.n
+        assert 0 <= r <= self.n, f"0 <= r <= n, r={r}, n={self.n}"
         s = 0
         while r > 0:
-            s += self.data[r - 1]; r -= r & -r
+            s += self.data[r - 1]
+            r -= r & -r
         return s
     def sum(self, l, r):
-        assert 0<=l and l<=r and r<=self.n, "l={0},r={1},n={2}".format(l,r,self.n)
+        assert 0 <= l <= r <= self.n, f"l={l}, r={r}, n={self.n}"
         return self.sum0(r) - self.sum0(l)
     #ここから追加分
     def max_right(self, l, f):
