@@ -4,16 +4,16 @@
 
 class Tree:
     def __init__(self,n):
-        self.n = n
-        self.adj = [[] for _ in range(n)]
-        self.edges = []
+        self.n:int = n
+        self.adj:list[list[int]] = [[] for _ in range(n)]
+        self.edges:list[tuple[int,int]] = []
 
-        self.par = None
-        self.child = None
-        self.order = None
-        self.depth = None
+        self.par:list[int] = []
+        self.child:list[list[int]] = []
+        self.order:list[int] = []
+        self.depth:list[int] = []
 
-        self.size = None
+        self.size:list[int] = []
 
     def add_edge(self,a,b):
         self.adj[a].append(b)
@@ -21,7 +21,7 @@ class Tree:
         self.edges.append((a,b))
 
     def build(self, root=0):
-        self.size = None
+        self.size = []
         n = self.n
         assert len(self.edges)==n-1
         assert 0 <= root < n
@@ -30,7 +30,10 @@ class Tree:
         child = [[] for _ in range(n)]
         order = [root]
         depth = [0]*n
-        for v in order:
+        idx = 0
+        while idx < len(order):
+            v = order[idx]
+            idx += 1
             for nv in g[v]:
                 if nv != par[v]:
                     par[nv] = v
@@ -43,7 +46,7 @@ class Tree:
         self.depth = depth
 
     def build_size(self):
-        assert self.order is not None
+        assert self.order
         size = [1]*self.n
         for v in reversed(self.order[1:]):
             size[self.par[v]] += size[v]

@@ -152,7 +152,8 @@ $s$ から到達できる頂点では $x_v=\mathrm{dist}(s,v)$ と置くと制�
 ### クラスの使い方
 
 実装：[ushi_game.py](ushi_game.py) の `UshiGame`。変数と定数は整数、頂点は0始まり。
-距離の初期値は `10**18`。各単純経路の重みの絶対値がこれ未満であることを前提とする（例えば `N * max(abs(c)) < 10**18` なら十分）。
+距離の初期値は `UshiGame.INF = 10**18`。各単純経路の重みの絶対値が `INF` 未満であることを前提とする。変換後の辺重みで `N * max(abs(c)) < INF` なら十分。
+Codonでは、制約を辺に変換する際の符号反転・1の加減算と、`dist_*` の緩和の加算も符号付き64ビット整数に収まる範囲で使う。
 追加の引数順は **`(j, i, c)`** で、`x[j] - x[i]` を指定する。
 
 ```python
@@ -164,8 +165,8 @@ ug.add_lt(2, 0, 11)  # x[2] - x[0] < 11（整数なので <= 10）
 assert ug.is_valid()
 assert ug.solve_maximize(0, 2) == 7
 assert ug.solve_minimize(2, 0) == -7
-assert ug.solve_maximize(2, 0) == "inf"
-assert ug.solve_minimize(0, 2) == "-inf"
+assert ug.solve_maximize(2, 0) == UshiGame.INF
+assert ug.solve_minimize(0, 2) == -UshiGame.INF
 ```
 
 `add_ge(j, i, c)` は `>= c`、`add_gt(j, i, c)` は `> c` を追加する。
@@ -186,16 +187,19 @@ dist = ug.dist_dijkstra(0)     # 全辺非負の場合
 dist = ug.dist_dag_dp(0)       # DAGの場合（負辺可）
 ```
 
-返り値は始点から全頂点への最短距離のリストで、未到達は `10**18`。
+返り値は始点から全頂点への最短距離のリストで、未到達は `UshiGame.INF`。
 呼び出しごとに新しいリストを返し、クラスには保持しない。制約追加前に取得したリストは、追加前の結果のまま残る。
 各方式の使用条件・例外・計算量は対応するsolveと同じで、solveも内部でこれらを呼ぶ。
 最小化のsolveは `t` を始点に探索し、`s` の距離の符号を反転する。
 
-どの方式も `x[t] - x[s]` を最適化する。有限なら `int`、非有界なら文字列 `"inf"` / `"-inf"`。
+どの方式も `x[t] - x[s]` を最適化し、`int` を返す。非有界なら最大化は `UshiGame.INF`、最小化は `-UshiGame.INF`。
 矛盾した制約でsolveすると `ValueError`。Dijkstra版は負辺がある場合、DAG DP版は閉路がある場合も `ValueError`。
 例外を処理しなければAtCoderではREになる。
 
 `is_valid()` は全体の負閉路を判定し、`True` / `False` を返す。
+負の自己ループは緩和前に検出する。距離が縮むときに候補が `-INF` 以下なら、負閉路ありと判定する。負閉路がなければ、頂点を再訪する部分を取り除いても重みは増えず、残った単純経路の重みは `-INF` より大きいからである。
+
+判定中に保存する距離は `-INF` より大きく `0` 以下。負の自己ループを先に検出するので、緩和で使う負辺の重みは `-INF` より大きく、足した値は `-2*INF` より大きい。非負辺では非正の距離を足すため、どちらの場合も加算は符号付き64ビット整数に収まる。
 Bellman-Ford版のsolveは内部でこれを呼ぶので、事前の呼び出しは必須ではない。
 Dijkstra版・DAG DP版では、その使用条件から負閉路がないと分かるため、Bellman-Fordの判定を省く。
 判定結果とトポロジカル順は再利用し、`add_*` で制約を追加したら破棄する。
