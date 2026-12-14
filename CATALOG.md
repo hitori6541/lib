@@ -6,7 +6,7 @@
 | ファイル | 公開 | 備考 |
 | --- | :---: | --- |
 | [bit_set.py](data_structure/bit_set.py) | o | AI / [提出](https://atcoder.jp/contests/abc147/submissions/73870031) |
-| [interval_set.py](data_structure/interval_set.py) | o | IntervalSet: AI / SortedSet: tatyam-prime (Unlicense、出典はコード内) |
+| [interval_set.py](data_structure/interval_set.py) | o | AI / 分割規則はtatyam-primeのSortedSet参考（Unlicense、出典はコード内） |
 | [sorted_multiset.py](data_structure/sorted_multiset.py) | x | https://github.com/tatyam-prime/SortedSet/blob/main/SortedMultiset.py |
 | [sorted_set.py](data_structure/sorted_set.py) | x | https://github.com/tatyam-prime/SortedSet/blob/main/SortedSet.py |
 | [sparse_table.py](data_structure/sparse_table.py) | x | https://judge.yosupo.jp/submission/264467 |
