@@ -7,8 +7,12 @@
 ABC403E-Forbidden Prefix  
 ABC437E-Sort Arrays
 ### Aho-Corasick
+ABC304G-Banned Substrings  
+https://atcoder.jp/contests/abc305/submissions/81534378  
+
 ABC419F-All Included  
 ABC458F-Critical Misread  
+
 
 ## 目次
 
