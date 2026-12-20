@@ -36,6 +36,7 @@ class Zaatu:
         return len(self.v)
 
     def __call__(self, x):
+        "val -> idx"
         if not self.built:
             self.build()
         i = self.r.get(x, -1)
@@ -43,6 +44,7 @@ class Zaatu:
         return i
 
     def __getitem__(self, i):
+        "idx -> val"
         if not self.built:
             self.build()
         if i < 0:
