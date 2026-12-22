@@ -44,6 +44,7 @@
 | ファイル | 公開 | 備考 |
 | --- | :---: | --- |
 | [bipartite_matching.py](graph/bipartite_matching.py) | x | https://judge.yosupo.jp/submission/226131 |
+| [lowlink.py](graph/lowlink.py) | o | AI / 無向グラフの橋・関節点 |
 | [cycle_detect.py](graph/cycle_detect.py) | x | https://judge.yosupo.jp/submission/143782 https://judge.yosupo.jp/submission/143632|
 | [max_flow.py](graph/max_flow.py) | x | [実装元](https://github.com/shakayami/ACL-for-python/blob/master/maxflow.py) (Unlicense) / [解説メモの参照元](https://yosupo.hatenablog.com/entry/2015/03/31/134336) |
 | [scc.py](graph/scc.py) | o | shakayami (Unlicense): https://github.com/shakayami/ACL-for-python/blob/master/scc.py |
