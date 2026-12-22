@@ -59,6 +59,7 @@
 | ファイル | 公開 | 備考 |
 | --- | :---: | --- |
 | [memo_bit_tricks.md](math/memo_bit_tricks.md) | o |  |
+| [Babystep-Giantstep.py](math/Babystep-Giantstep.py) | o | [ABC270 G](https://atcoder.jp/contests/abc270/submissions/81624782) |
 | [crt.py](math/crt.py) | o | shakayami (Unlicense): https://github.com/shakayami/ACL-for-python/blob/master/acl_math.py |
 | [eratos.py](math/eratos.py) | o | AI |
 | [ext_gcd.py](math/ext_gcd.py) | o | AI |
