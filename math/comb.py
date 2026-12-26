@@ -6,6 +6,12 @@
 参考: https://kanpurin.hatenablog.com/entry/2021/09/15/220913
 参考: https://qiita.com/drken/items/f2ea4b58b0d21621bd51
 参考: https://w.atwiki.jp/uwicoder/pages/2118.html
+ヴァンデルモンドの畳み込みなど
+sum{i}(a,i)*(b,c-i) = (a+b,c)
+sum{i}(i,a)*(n-i,b) = (n+1,a+b+1)
+sum{i}(i,k) = (n+1,k+1)
+(n,i)*(i,k) = (n,k)*(n-k,i-k)
+sum{i}(n,i)*(i,k) = (n,k)*2^(n-k)
 """
 
 class Comb:

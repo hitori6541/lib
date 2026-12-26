@@ -59,7 +59,7 @@ class LazySegtree:
         return self.d[p]
 
     def prod(self, l, r):
-        assert 0 <= l and l <= r and r <= self.n
+        assert 0 <= l and l <= r and r <= self.n, f"[{l},{r}) n={self.n}"
         if l == r:
             return self.e
         l += self.size
@@ -94,7 +94,7 @@ class LazySegtree:
             self.update(p >> i)
 
     def apply(self, l, r, f):
-        assert 0 <= l and l <= r and r <= self.n
+        assert 0 <= l and l <= r and r <= self.n, f"[{l},{r}) n={self.n}"
         if l == r:
             return
         l += self.size
@@ -122,8 +122,8 @@ class LazySegtree:
                 self.update((r - 1) >> i)
 
     def max_right(self, l, g):
-        assert 0 <= l and l <= self.n
-        assert g(self.e)
+        assert 0 <= l and l <= self.n, f"l={l}, n={self.n}"
+        assert g(self.e), "g(e)=False"
         if l == self.n:
             return self.n
         l += self.size
@@ -148,8 +148,8 @@ class LazySegtree:
         return self.n
 
     def min_left(self, r, g):
-        assert 0 <= r and r <= self.n
-        assert g(self.e)
+        assert 0 <= r and r <= self.n, f"r={r}, n={self.n}"
+        assert g(self.e), "g(e)=False"
         if r == 0:
             return 0
         r += self.size

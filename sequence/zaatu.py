@@ -8,6 +8,7 @@ class Zaatu:
     add(x) / add(values): 構築前に整数を単体または一括で登録する。
     z(x) / z[i]: 登録値から添字、添字から登録値への変換。
     lt(x) / le(x): x 未満 / 以下の登録値の種類数。未登録の x も可。
+    ge(x) / gt(x): x 以上 / より大きい登録値の種類数。未登録の x も可。
     """
 
     def __init__(self):
@@ -60,6 +61,16 @@ class Zaatu:
         if not self.built:
             self.build()
         return bisect_right(self.v, x)
+
+    def ge(self, x):
+        if not self.built:
+            self.build()
+        return len(self.v) - bisect_left(self.v, x)
+
+    def gt(self, x):
+        if not self.built:
+            self.build()
+        return len(self.v) - bisect_right(self.v, x)
 
     def comp(self, values):
         if not self.built:
