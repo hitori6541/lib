@@ -48,9 +48,6 @@
 | [cycle_detect.py](graph/cycle_detect.py) | x | https://judge.yosupo.jp/submission/143782 https://judge.yosupo.jp/submission/143632|
 | [max_flow.py](graph/max_flow.py) | x | [実装元](https://github.com/shakayami/ACL-for-python/blob/master/maxflow.py) (Unlicense) / [解説メモの参照元](https://yosupo.hatenablog.com/entry/2015/03/31/134336) |
 | [scc.py](graph/scc.py) | o | shakayami (Unlicense): https://github.com/shakayami/ACL-for-python/blob/master/scc.py |
-| [union_find_linear.py](graph/union_find_linear.py) | x | https://zenn.dev/luna_moonlight/articles/d02d85532becd3 |
-| [union_find_weighted.py](graph/union_find_weighted.py) | o | 自作 / AI |
-| [union_find.py](graph/union_find.py) | o | shakayami (Unlicense): https://github.com/shakayami/ACL-for-python/blob/master/dsu.py |
 | [ushi_game.py](graph/ushi_game.py) | o | 自作 |
 | [ushi_game.md](graph/ushi_game.md) | o | 自作 / 差分制約のメモ |
 
@@ -128,6 +125,15 @@
 | [heavy_light_decomposition.py](tree/heavy_light_decomposition.py) | x | https://judge.yosupo.jp/submission/213447 |
 | [prufer_code.py](tree/prufer_code.py) | o | 自作 / 参考資料はコード内 / [提出](https://yukicoder.me/submissions/1196599) |
 | [zenhoui_kidp.py](tree/zenhoui_kidp.py) | x | [元記事](https://qiita.com/Kiri8128/items/a011c90d25911bdb3ed3)のコードを改変・再配布条件未確認 / [現行版の提出](https://atcoder.jp/contests/njpc2017/submissions/80536365) |
+
+## union_find
+
+| ファイル | 公開 | 備考 |
+| --- | :---: | --- |
+| [union_find.py](union_find/union_find.py) | o | shakayami (Unlicense): https://github.com/shakayami/ACL-for-python/blob/master/dsu.py |
+| [union_find_linear.py](union_find/union_find_linear.py) | x | https://zenn.dev/luna_moonlight/articles/d02d85532becd3 |
+| [union_find_weighted.py](union_find/union_find_weighted.py) | o | 自作 / AI |
+| [partially_persistent_union_find.py](union_find/partially_persistent_union_find.py) | o | AI / 部分永続 UnionFind・初回連結時刻 / [ABC394 G 提出](https://atcoder.jp/contests/abc394/submissions/81746934) |
 
 ## root
 | ファイル | 公開 | 備考 |

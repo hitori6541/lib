@@ -1,5 +1,5 @@
 # Source: https://github.com/hitori6541/lib
-# File: graph/union_find_weighted.py
+# File: union_find/union_find_weighted.py
 
 class WeightedUnionFind:
     """0 <= x < n。diff(x, y) は同じ集合の2点に対して使う。

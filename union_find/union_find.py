@@ -1,5 +1,5 @@
 # Source: https://github.com/hitori6541/lib
-# File: graph/union_find.py
+# File: union_find/union_find.py
 # shakayami: https://github.com/shakayami/ACL-for-python/blob/master/dsu.py
 # Original license: The Unlicense - https://github.com/shakayami/ACL-for-python/blob/master/LICENSE
 
