@@ -16,5 +16,3 @@ def z_algorithm(s):
         i += 1
     z[0] = n
     return z
-
-
